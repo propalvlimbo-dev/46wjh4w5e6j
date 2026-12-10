@@ -1,14 +1,14 @@
 import type { CSSProperties } from 'react'
 
-const FLAKE_COUNT = 28
+const FLAKE_COUNT = 42
 
 const flakes = Array.from({ length: FLAKE_COUNT }, (_, index) => {
-  const size = 2 + ((index * 7) % 5)
-  const duration = 11 + ((index * 13) % 10)
-  const delay = -((index * 17) % 20)
+  const size = 3 + ((index * 7) % 6)
+  const duration = 10 + ((index * 13) % 9)
+  const delay = -((index * 17) % 18)
   const drift = ((index * 29) % 110) - 55
   const left = (index * 37) % 101
-  const opacity = 0.3 + ((index * 11) % 45) / 100
+  const opacity = 0.48 + ((index * 11) % 40) / 100
 
   return {
     size,
