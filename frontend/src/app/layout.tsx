@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, Unbounded } from 'next/font/google'
 import SmoothScroll from '@/components/SmoothScroll'
 import Maintenance from '@/components/Maintenance'
+import Snowfall from '@/components/Snowfall'
 
 const inter = Inter({
   subsets: ['latin', 'cyrillic'],
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ru" className={`${inter.variable} ${unbounded.variable}`}>
       <body className="font-sans">
+        <Snowfall />
         <Maintenance>
           <SmoothScroll>{children}</SmoothScroll>
         </Maintenance>

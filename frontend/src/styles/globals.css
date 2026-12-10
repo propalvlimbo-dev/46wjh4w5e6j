@@ -132,3 +132,45 @@ input, textarea {
   background-color: rgba(255, 182, 213, 0.35); /* если скин не загрузился */
   backface-visibility: hidden;
 }
+
+/* Лёгкий снег поверх страниц: только transform/opacity, без обработчиков scroll. */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  display: block;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 0 5px rgba(255, 255, 255, 0.8),
+    0 0 10px rgba(255, 111, 165, 0.18);
+  will-change: transform;
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -14px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--snow-mid-drift), 50vh, 0) rotate(120deg);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift), calc(100vh + 20px), 0) rotate(240deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+}
