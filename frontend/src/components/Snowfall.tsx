@@ -8,7 +8,7 @@ const flakes = Array.from({ length: FLAKE_COUNT }, (_, index) => {
   const delay = -((index * 17) % 18)
   const drift = ((index * 29) % 110) - 55
   const left = (index * 37) % 101
-  const opacity = 0.48 + ((index * 11) % 40) / 100
+  const opacity = 0.62 + ((index * 11) % 34) / 100
 
   return {
     size,
